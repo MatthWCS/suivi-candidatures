@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Candidature{% endblock %}
+
+{% block body %}
+    <h1>Candidature</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ candidature.id }}</td>
+            </tr>
+            <tr>
+                <th>Poste</th>
+                <td>{{ candidature.poste }}</td>
+            </tr>
+            <tr>
+                <th>LienOffre</th>
+                <td>{{ candidature.lienOffre }}</td>
+            </tr>
+            <tr>
+                <th>DateEnvoi</th>
+                <td>{{ candidature.dateEnvoi ? candidature.dateEnvoi|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ candidature.statut.value }}</td>
+            </tr>
+            <tr>
+                <th>Notes</th>
+                <td>{{ candidature.notes }}</td>
+            </tr>
+            <tr>
+                <th>DateRelance</th>
+                <td>{{ candidature.dateRelance ? candidature.dateRelance|date('Y-m-d') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_candidature_index') }}">back to list</a>
+
+    <a href="{{ path('app_candidature_edit', {'id': candidature.id}) }}">edit</a>
+
+    {{ include('candidature/_delete_form.html.twig') }}
+{% endblock %}
